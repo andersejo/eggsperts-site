@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eggspert Timer – the precise egg timer</title>
-<meta name="description" content="Eggspert Timer calculates the exact cooking time for your egg from its size, its starting temperature and how high above sea level you are.">
+<title>Eggspert Timer – the egg timer that does the maths</title>
+<meta name="description" content="Eggspert works out the exact cooking time for your egg from its weight, its starting temperature and how high above sea level you are. Then it counts down, on your Lock Screen too.">
 <meta name="theme-color" content="#FEF8DE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130E" media="(prefers-color-scheme: dark)">
 <meta name="apple-itunes-app" content="app-id=6752780524">
-<meta property="og:title" content="Eggspert Timer – the precise egg timer">
-<meta property="og:description" content="Eggspert Timer calculates the exact cooking time for your egg from its size, its starting temperature and how high above sea level you are.">
+<meta property="og:title" content="Eggspert Timer – the egg timer that does the maths">
+<meta property="og:description" content="Eggspert works out the exact cooking time for your egg from its weight, its starting temperature and how high above sea level you are. Then it counts down, on your Lock Screen too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eggsperts.site/">
 <link rel="canonical" href="https://eggsperts.site/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://eggsperts.site/assets/img/og.png">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 66 80" aria-hidden="true"><path d="M33 3C17 3 4 30 4 49c0 16 13 28 29 28s29-12 29-28C62 30 49 3 33 3z" fill="#fff" stroke="#3B2A1A" stroke-width="5"/><circle cx="33" cy="50" r="14" fill="#FAB720"/></svg><span>Eggspert</span></a>
+    <a class="brand" href="/"><img src="/assets/img/mark.png" width="32" height="32" alt=""><span>Eggspert</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/support/">Support & FAQ</a>
       <a href="/privacy/">Privacy</a>
@@ -30,56 +32,182 @@
 <main>
 
 <section class="hero">
-  <div class="wrap">
-    <svg class="hero-egg" viewBox="0 0 132 160" aria-hidden="true">
-<path d="M66 6C34 6 8 60 8 98c0 31 26 56 58 56s58-25 58-56C124 60 98 6 66 6z" fill="#fff" stroke="#3B2A1A" stroke-width="6"/>
-<circle cx="66" cy="100" r="28" fill="#FAB720"/>
-<circle cx="56" cy="90" r="7" fill="#fff" opacity=".55"/>
-</svg>
-    <h1>The egg timer that does the maths.</h1>
-    <p class="lead">Eggspert Timer calculates the exact cooking time for your egg from its size, its starting temperature and how high above sea level you are.</p>
+  <div class="wrap wrap-wide hero-grid">
+    <div class="hero-text">
+      <h1>The egg timer that does the maths.</h1>
+      <p class="lead">Eggspert works out the exact cooking time for your egg from its weight, its starting temperature and how high above sea level you are. Then it counts down, on your Lock Screen too.</p>
+      <a class="button" href="https://apps.apple.com/app/id6752780524"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
+      <p class="note">For iPhone. In English, Norwegian, Danish, Swedish, German and French.</p>
+    </div>
+
+    <figure class="lab" aria-label="Today's egg">
+      <div class="dial" aria-hidden="true">
+        <img class="l-skive" src="/assets/img/skive.webp" alt="" width="640" height="640">
+        <img class="l-egg" src="/assets/img/egg.webp" alt="" width="640" height="640">
+        <img class="l-plomme" src="/assets/img/plomme.webp" alt="" width="640" height="640">
+        <img class="l-viser" src="/assets/img/viser.webp" alt="" width="640" height="640">
+      </div>
+      <p class="clock" role="timer" id="clock">0:00</p>
+      <dl class="notes">
+        <dt>Egg</dt><dd id="n-egg"></dd>
+        <dt>Start</dt><dd id="n-start"></dd>
+        <dt>Place</dt><dd id="n-place"></dd>
+        <dt>Yolk</dt><dd id="n-target"></dd>
+      </dl>
+      <figcaption class="hint">This countdown is real.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section calc">
+  <div class="wrap wrap-wide">
+    <h2>The calculation</h2>
+    <p>Every egg is a small heat-conduction problem. The timer above is solving this one:</p>
+    <p class="formula" id="formula">t = 0.45 × M<sup>2/3</sup> × ln( 0.76 × (T<sub>w</sub> − T<sub>0</sub>) / (T<sub>w</sub> − T<sub>c</sub>) )</p>
+    <dl class="vars">
+      <dt>M</dt><dd><span>the egg's weight</span><b id="v-M"></b></dd>
+      <dt>T<sub>0</sub></dt><dd><span>the egg's starting temperature</span><b id="v-T0"></b></dd>
+      <dt>T<sub>w</sub></dt><dd><span>where water boils at your altitude</span><b id="v-Tw"></b></dd>
+      <dt>T<sub>c</sub></dt><dd><span>the temperature you want in the middle of the yolk (soft is about 66 °C, hard about 80 °C)</span><b id="v-Tc"></b></dd>
+      <dt>t</dt><dd><span>=</span><b id="v-t"></b></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap-wide">
+    <h2>And a bit more</h2>
+    <ul class="more">
+<li><h3>Statistics for the curious</h3><p>How many eggs you have cooked, your average time and whether you are a morning or an evening cook. Stored on your phone, nowhere else.</p></li>
+<li><h3>Lock Screen and Dynamic Island</h3><p>Put the phone down. The countdown follows you, and the alarm rings when the egg is ready.</p></li>
+<li><h3>Your altitude, automatically</h3><p>At the cabin or on a mountain, Eggspert reads your altitude and adjusts the boiling point.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap wrap-wide">
+    <h2>Cook a real one.</h2>
     <a class="button" href="https://apps.apple.com/app/id6752780524"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a>
-    <p class="note">iPhone · Available in English, Norwegian, Danish, Swedish, German and French</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="card demo">
-      <p class="section-label">Example</p>
-      <div class="gauge" role="img" aria-label="Medium"></div>
-      <div class="gauge-labels"><span>Soft</span><span>Medium</span><span>Hard</span></div>
-      <p class="demo-meta">Medium egg (60 g) · from the fridge · 0 m above sea level</p>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <h2>Why another egg timer?</h2>
-    <p>Most timers just count down from a number someone guessed. Eggspert starts from the physics of heat moving through an egg, then lets you choose exactly how runny you want the yolk.</p>
-    <div class="features">
-<div class="card feature"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9h14l2 11H3zM9 9a3 3 0 0 1 6 0h-2a1 1 0 0 0-2 0z"/></svg><h3>Egg size</h3><p>Slide from small to extra large. A bigger egg needs more time to heat through to the yolk.</p></div>
-<div class="card feature"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3a2 2 0 0 1 4 0v10.3a4.5 4.5 0 1 1-4 0z"/></svg><h3>Fridge or room temperature</h3><p>A cold egg starts further from the target, so it needs a little longer.</p></div>
-<div class="card feature"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 20 9 7l4 7 2-3 7 9z"/></svg><h3>Altitude</h3><p>Water boils at a lower temperature the higher up you are. Eggspert reads your altitude and adjusts.</p></div>
-<div class="card feature"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><h3>On your Lock Screen</h3><p>The countdown shows in a Live Activity and the Dynamic Island, so you can put the phone down.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <h2>For people who like the details</h2>
-    <p>Your own statistics page keeps track of how many eggs you have cooked, your average cooking time, your favourite time of day and your average consistency. All of it is stored on your phone. Read the <a href="/support/#how">full explanation of the calculation</a>.</p>
-    <p><a class="button" href="https://apps.apple.com/app/id6752780524"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Download on the App Store</a></p>
   </div>
 </section>
 
 </main>
+
+<dialog class="done" id="done" aria-labelledby="done-h">
+  <img id="done-img" src="/assets/img/egg-medium.svg" alt="" width="160" height="160">
+  <h2 id="done-h" tabindex="-1" autofocus>Your egg is ready.</h2>
+  <p id="done-p"></p>
+  <div class="done-actions">
+    <a class="button" href="https://apps.apple.com/app/id6752780524">Get the app</a>
+    <button class="button-quiet" type="button" id="again">Boil another</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  var LANG = "en";
+  var T = {
+    fridge: "from the fridge", room: "room temperature",
+    soft: "soft", medium: "medium", hard: "hard",
+    masl: "m above sea level", result: "minutes",
+    doneP: "You just watched a website for {time}. That's dedication. With the app, you'd have an egg to show for it.", tabDone: "Your egg is ready",
+    min: ['minute', 'minutes'], sec: ['second', 'seconds'], and: "and"
+  };
+  // Same inputs as the app: mass in grams, start temp °C, consistency level 0–60, altitude in metres.
+  var PRESETS = [
+    { place: "Oslo", h: 23,   mass: 60, start: 5,  level: 34 },
+    { place: "Finse", h: 1222, mass: 68, start: 5,  level: 34 },
+    { place: "Galdhøpiggen", h: 2469, mass: 73, start: 5,  level: 34 },
+    { place: "Bergen", h: 12,   mass: 55, start: 21, level: 15 }
+  ];
+
+  var nf = function (d) { return new Intl.NumberFormat(LANG, { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var baseTitle = document.title;
+
+  function size(m) { return m < 53 ? "S" : m < 63 ? "M" : m < 73 ? "L" : "XL"; }
+  function consistencyName(l) { return l <= 20 ? T.soft : l <= 45 ? T.medium : T.hard; }
+  function eggImage(l) { return l <= 20 ? "soft" : l <= 45 ? "medium" : "hard"; }
+  function calc(p) {
+    var Tc = 65 + 15 * (p.level / 60), Tw = 100 - p.h * 0.0032;
+    return { Tc: Tc, Tw: Tw, min: 0.45 * Math.pow(p.mass, 2 / 3) * Math.log(0.76 * (Tw - p.start) / (Tw - Tc)) };
+  }
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function spoken(s) {
+    var m = Math.floor(s / 60), r = s % 60, out = [];
+    if (m) out.push(m + " " + T.min[m === 1 ? 0 : 1]);
+    if (r) out.push(r + " " + T.sec[r === 1 ? 0 : 1]);
+    return out.join(" " + T.and + " ");
+  }
+
+  var preset, total, endAt, raf, last = -1, finished = false;
+  var idx = Math.floor(Math.random() * PRESETS.length);
+
+  function setup() {
+    preset = PRESETS[idx % PRESETS.length];
+    var r = calc(preset);
+    total = Math.round(r.min * 60);
+    endAt = performance.now() + total * 1000;
+    finished = false; last = -1;
+
+    $("n-egg").textContent = size(preset.mass) + ", " + preset.mass + " g";
+    $("n-start").textContent = (preset.start < 10 ? T.fridge : T.room) + ", " + preset.start + " °C";
+    $("n-place").textContent = preset.place + ", " + nf(0).format(preset.h) + " " + T.masl;
+    $("n-target").textContent = consistencyName(preset.level);
+
+    $("v-M").textContent = preset.mass + " g";
+    $("v-T0").textContent = preset.start + " °C";
+    $("v-Tw").textContent = nf(1).format(r.Tw) + " °C";
+    $("v-Tc").textContent = nf(1).format(r.Tc) + " °C";
+    $("v-t").textContent = nf(2).format(r.min) + " " + T.result;
+    $("done-img").src = "/assets/img/egg-" + eggImage(preset.level) + ".svg";
+    document.documentElement.style.setProperty("--doneness", (preset.level / 60).toFixed(2));
+    tick();
+  }
+
+  function tick() {
+    var remaining = Math.max(0, (endAt - performance.now()) / 1000);
+    var progress = 1 - remaining / total;
+    var whole = Math.ceil(remaining);
+    if (whole !== last) {
+      last = whole;
+      $("clock").textContent = mmss(remaining);
+      if (!document.hidden) document.title = mmss(remaining) + " – Eggspert";
+    }
+    // The hand sweeps one full turn clockwise and lands where it sits in the app icon.
+    document.documentElement.style.setProperty("--turn", (-(1 - progress) * 360).toFixed(2) + "deg");
+    document.documentElement.style.setProperty("--cooked", progress.toFixed(3));
+    if (remaining <= 0) return finish();
+    raf = reduce ? setTimeout(tick, 1000) : requestAnimationFrame(tick);
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    document.title = T.tabDone + "!";
+    $("done-p").textContent = T.doneP.replace("{time}", spoken(total));
+    var d = $("done");
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !finished) { last = -1; tick(); }
+  });
+  $("again").addEventListener("click", function () {
+    $("done").close ? $("done").close() : $("done").removeAttribute("open");
+    document.title = baseTitle;
+    idx++; cancelAnimationFrame(raf); clearTimeout(raf); setup();
+  });
+
+  setup();
+})();
+</script>
+
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Eggspert Timer. Eggspert Timer is a hobby project, made in Norway.</span>
-    <span><a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a> · <a href="/privacy/">Privacy</a></span>
+    <span><a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a></span>
   </div>
 </footer>
 </body>
