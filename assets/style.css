@@ -105,6 +105,9 @@ a:hover { text-decoration-thickness: 2px; }
 .button:active { transform: scale(0.98); opacity: .9; }
 .button svg { width: 20px; height: 20px; }
 
+.badge { display: inline-block; line-height: 0; border-radius: 10px; }
+.badge img { width: 168px; height: 56px; object-fit: contain; object-position: left center; }
+.cta .badge img { object-position: center; }
 .note { color: var(--slate-muted); font-size: 13px; margin-top: 10px; }
 
 /* Timer display */
@@ -127,9 +130,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* "And a bit more" */
 .more { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.more img { display: block; width: min(100%, 220px); height: auto; margin: 0 0 16px; }
 .more h3 { font-size: 17px; margin: 0 0 6px; }
 .more p { margin: 0; color: var(--slate); font-size: 15px; }
-@media (max-width: 760px) { .more { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 760px) { .more { grid-template-columns: 1fr; gap: 32px; } .more img { width: 200px; } }
 
 .cta { text-align: center; padding-bottom: 48px; }
 .cta h2 { font-size: 34px; }
