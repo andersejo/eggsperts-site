@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support & FAQ – Eggspert Timer</title>
+<meta name="description" content="Something not working, or an idea for the app? Email">
+<meta name="theme-color" content="#FEF8DE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130E" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6752780524">
+<meta property="og:title" content="Support & FAQ – Eggspert Timer">
+<meta property="og:description" content="Something not working, or an idea for the app? Email">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eggsperts.site/support/">
+<link rel="canonical" href="https://eggsperts.site/support/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 66 80" aria-hidden="true"><path d="M33 3C17 3 4 30 4 49c0 16 13 28 29 28s29-12 29-28C62 30 49 3 33 3z" fill="#fff" stroke="#3B2A1A" stroke-width="5"/><circle cx="33" cy="50" r="14" fill="#FAB720"/></svg><span>Eggspert</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/support/" aria-current="page">Support & FAQ</a>
+      <a href="/privacy/">Privacy</a>
+      <a class="lang" href="/no/support/" hreflang="nb">Norsk</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="prose">
+  <div class="wrap">
+    <h1>Support & FAQ</h1>
+    <p>Something not working, or an idea for the app? Email <a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a>.</p>
+    <div class="faq">
+<details id="how"><summary>How is the cooking time calculated?</summary><div class="answer"><p>Eggspert uses a physics model of heat moving from the boiling water into the egg:</p>
+<div class="formula">t = 0.45 × M<sup>2/3</sup> × ln( 0.76 × (T<sub>w</sub> − T<sub>0</sub>) / (T<sub>w</sub> − T<sub>c</sub>) )</div>
+<p><strong>t</strong> is the time in minutes, <strong>M</strong> the egg's weight in grams, <strong>T<sub>0</sub></strong> the egg's starting temperature, <strong>T<sub>w</sub></strong> the boiling point of the water and <strong>T<sub>c</sub></strong> the temperature you want in the centre of the yolk. Your consistency choice sets T<sub>c</sub>: a soft egg aims for about 65 °C, a hard egg for about 80 °C.</p></div></details>
+<details id="altitude"><summary>Why does altitude matter?</summary><div class="answer"><p>Water boils at a lower temperature the higher up you are, roughly 0.32 °C lower for every 100 metres. At 1,000 m it boils at about 96.8 °C, so the egg needs more time. Eggspert uses your altitude to find the right boiling point.</p></div></details>
+<details id="location"><summary>Why does the app ask for my location?</summary><div class="answer"><p>Only to work out your altitude. The app asks for an approximate position, uses it on your phone, and never sends it anywhere. If you say no, the app assumes you are at sea level and works as normal. You can change this at any time in iOS Settings.</p></div></details>
+<details id="water"><summary>Should the egg go into cold or boiling water?</summary><div class="answer"><p>Into water that is already boiling. Start the timer when the egg goes in. The calculation assumes the water keeps boiling the whole time, so use enough water for the egg to be covered.</p></div></details>
+<details id="size"><summary>How do I know what size my egg is?</summary><div class="answer"><p>Egg cartons in Europe are marked S, M, L or XL. As a guide: S is under 53 g, M is 53–63 g, L is 63–73 g and XL is over 73 g. If you have a kitchen scale, weigh the egg for the best result.</p></div></details>
+<details id="offline"><summary>Does the app work without internet?</summary><div class="answer"><p>Yes. The timer, the calculation and your statistics all work offline.</p></div></details>
+<details id="lockscreen"><summary>Will the alarm go off if my phone is locked?</summary><div class="answer"><p>Yes, as long as notifications are allowed for Eggspert. The countdown is also shown on the Lock Screen and in the Dynamic Island. Check that your phone isn't on silent if you want to hear the alarm.</p></div></details>
+<details id="data"><summary>What data does the app collect?</summary><div class="answer"><p>When a timer finishes, the app sends three anonymous values: the consistency, the cooking time and a timestamp. Nothing that can identify you. Your history and statistics stay on your phone. Read the <a href="/privacy/">privacy policy</a> for the details.</p></div></details>
+<details id="reset"><summary>How do I reset my statistics?</summary><div class="answer"><p>Open the menu, go to the statistics page and tap <em>Reset statistics</em> at the bottom. This deletes the history stored on your phone.</p></div></details>
+<details id="language"><summary>Which languages is the app available in?</summary><div class="answer"><p>English, Norwegian, Danish, Swedish, German and French. The app follows your iPhone's language.</p></div></details>
+    </div>
+    <h2>Contact</h2>
+    <p><a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a></p>
+  </div>
+</section>
+<script>
+// Open the question linked to in the URL (e.g. /support/#altitude)
+(function () {
+  var id = location.hash.slice(1);
+  var el = id && document.getElementById(id);
+  if (el && el.tagName === 'DETAILS') el.open = true;
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Eggspert Timer. Eggspert Timer is a hobby project, made in Norway.</span>
+    <span><a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a> · <a href="/privacy/">Privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>

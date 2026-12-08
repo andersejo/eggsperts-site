@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hjelp og FAQ – Eggspert Timer</title>
+<meta name="description" content="Er det noe som ikke virker, eller har du en idé til appen? Send en e-post til">
+<meta name="theme-color" content="#FEF8DE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130E" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6752780524">
+<meta property="og:title" content="Hjelp og FAQ – Eggspert Timer">
+<meta property="og:description" content="Er det noe som ikke virker, eller har du en idé til appen? Send en e-post til">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eggsperts.site/no/support/">
+<link rel="canonical" href="https://eggsperts.site/no/support/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/no/"><svg viewBox="0 0 66 80" aria-hidden="true"><path d="M33 3C17 3 4 30 4 49c0 16 13 28 29 28s29-12 29-28C62 30 49 3 33 3z" fill="#fff" stroke="#3B2A1A" stroke-width="5"/><circle cx="33" cy="50" r="14" fill="#FAB720"/></svg><span>Eggspert</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/no/support/" aria-current="page">Hjelp og FAQ</a>
+      <a href="/privacy/">Personvern</a>
+      <a class="lang" href="/support/" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="prose">
+  <div class="wrap">
+    <h1>Hjelp og FAQ</h1>
+    <p>Er det noe som ikke virker, eller har du en idé til appen? Send en e-post til <a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a>.</p>
+    <div class="faq">
+<details id="how"><summary>Hvordan regnes koketiden ut?</summary><div class="answer"><p>Eggspert bruker en fysisk modell av hvordan varmen beveger seg fra det kokende vannet og inn i egget:</p>
+<div class="formula">t = 0.45 × M<sup>2/3</sup> × ln( 0.76 × (T<sub>w</sub> − T<sub>0</sub>) / (T<sub>w</sub> − T<sub>c</sub>) )</div>
+<p><strong>t</strong> er tiden i minutter, <strong>M</strong> eggets vekt i gram, <strong>T<sub>0</sub></strong> eggets starttemperatur, <strong>T<sub>w</sub></strong> vannets kokepunkt og <strong>T<sub>c</sub></strong> temperaturen du vil ha midt i plommen. Valget av konsistens bestemmer T<sub>c</sub>: et bløtt egg sikter mot rundt 65 °C, et hardt mot rundt 80 °C.</p></div></details>
+<details id="altitude"><summary>Hvorfor betyr høyden over havet noe?</summary><div class="answer"><p>Vann koker ved lavere temperatur jo høyere opp du er, omtrent 0,32 °C lavere per 100 meter. På 1000 moh. koker det ved rundt 96,8 °C, og egget trenger lengre tid. Eggspert bruker høyden din til å finne riktig kokepunkt.</p></div></details>
+<details id="location"><summary>Hvorfor spør appen om posisjonen min?</summary><div class="answer"><p>Bare for å finne høyden over havet. Appen ber om en omtrentlig posisjon, bruker den på telefonen og sender den aldri videre. Sier du nei, regner appen med at du er ved havnivå og fungerer som vanlig. Du kan endre dette når som helst i Innstillinger på iPhone.</p></div></details>
+<details id="water"><summary>Skal egget i kaldt eller kokende vann?</summary><div class="answer"><p>I vann som allerede koker. Start timeren når egget legges i. Utregningen forutsetter at vannet koker hele tiden, så bruk nok vann til at egget er dekket.</p></div></details>
+<details id="size"><summary>Hvordan vet jeg hvilken størrelse egget er?</summary><div class="answer"><p>Eggkartonger er merket S, M, L eller XL. Som en pekepinn er S under 53 g, M 53–63 g, L 63–73 g og XL over 73 g. Har du kjøkkenvekt, gir det best resultat å veie egget.</p></div></details>
+<details id="offline"><summary>Virker appen uten internett?</summary><div class="answer"><p>Ja. Timeren, utregningen og statistikken virker uten nett.</p></div></details>
+<details id="lockscreen"><summary>Går alarmen selv om telefonen er låst?</summary><div class="answer"><p>Ja, så lenge varsler er slått på for Eggspert. Nedtellingen vises også på låseskjermen og i Dynamic Island. Sjekk at telefonen ikke står på lydløs hvis du vil høre alarmen.</p></div></details>
+<details id="data"><summary>Hvilke data samler appen inn?</summary><div class="answer"><p>Når en timer er ferdig, sender appen tre anonyme verdier: konsistens, koketid og et tidsstempel. Ingenting som kan identifisere deg. Historikken og statistikken din blir på telefonen. Les <a href="/privacy/">personvernerklæringen</a> (på engelsk) for detaljene.</p></div></details>
+<details id="reset"><summary>Hvordan nullstiller jeg statistikken?</summary><div class="answer"><p>Åpne menyen, gå til statistikksiden og trykk <em>Nullstill statistikk</em> nederst. Da slettes historikken som er lagret på telefonen.</p></div></details>
+<details id="language"><summary>Hvilke språk finnes appen på?</summary><div class="answer"><p>Norsk, engelsk, dansk, svensk, tysk og fransk. Appen følger språket på iPhonen din.</p></div></details>
+    </div>
+    <h2>Kontakt</h2>
+    <p><a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a></p>
+  </div>
+</section>
+<script>
+// Open the question linked to in the URL (e.g. /support/#altitude)
+(function () {
+  var id = location.hash.slice(1);
+  var el = id && document.getElementById(id);
+  if (el && el.tagName === 'DETAILS') el.open = true;
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Eggspert Timer. Eggspert Timer er et hobbyprosjekt, laget i Norge.</span>
+    <span><a href="mailto:eggspertdevelopment@gmail.com">eggspertdevelopment@gmail.com</a> · <a href="/privacy/">Personvern</a></span>
+  </div>
+</footer>
+</body>
+</html>
